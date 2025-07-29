@@ -1,0 +1,28 @@
+{
+  "routerMap": [
+    {
+      "name": "game",
+      "pageSourceFile": "src/main/ets/pages/game.ets",
+      "buildFunction": "gameBuilder",
+      "data": {
+        "description" : "this is game"
+      }
+    },
+    {
+      "name": "record",
+      "pageSourceFile": "src/main/ets/pages/record.ets",
+      "buildFunction": "recordBuilder",
+      "data": {
+        "description" : "this is record"
+      }
+    },
+    {
+      "name": "layout",
+      "pageSourceFile": "src/main/ets/pages/layout.ets",
+      "buildFunction": "layoutBuilder",
+      "data": {
+        "description" : "this is layout"
+      }
+    }
+  ]
+}
