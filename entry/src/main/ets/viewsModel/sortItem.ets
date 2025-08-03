@@ -75,7 +75,7 @@ export default struct sortItemBuilder {
           ListItem(){
             Row(){
               Row(){
-                Text(item.num).fontSize(26).fontWeight(500).margin({right:'50vp'})
+                Text(item.num).fontSize(26).fontWeight(500).margin({right:'50vp'}).fontColor(Color.Orange)
                 Text(item.ID).fontStyle(FontStyle.Italic)
               }
               Text(item.grade).margin({right:15}) //成绩
