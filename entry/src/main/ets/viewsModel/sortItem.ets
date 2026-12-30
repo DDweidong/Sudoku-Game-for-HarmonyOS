@@ -3,6 +3,26 @@ import { LengthMetrics } from '@kit.ArkUI';
 import playerItem from "../viewsModel/playerItem"
 import { transformLeaderboard,getPlayerRankInfo} from '../utils/common'
 
+// 每个榜单在显示前生成一次，显示期间数据不变，无需发送变更通知。
+class LeaderboardDataSource implements IDataSource {
+  private readonly rows: sortItemAble[];
+
+  constructor(rows: sortItemAble[]) {
+    this.rows = rows;
+  }
+
+  totalCount(): number {
+    return this.rows.length;
+  }
+
+  getData(index: number): sortItemAble {
+    return this.rows[index];
+  }
+
+  registerDataChangeListener(_listener: DataChangeListener): void {}
+  unregisterDataChangeListener(_listener: DataChangeListener): void {}
+}
+
 @Component
 export default struct sortItemBuilder {
 
@@ -10,7 +30,7 @@ export default struct sortItemBuilder {
   @Link speedMode:number; //0,1,2,3  简单，普通，困难，特难; -1 不是速度榜
   @Link showContent:playerItem[];  //请传来的数据
   //榜单内容 [{num:'一',ID:'张三',grade:'20'},{num:'二',ID:'张三',grade:'20'},{num:'三',ID:'张三',grade:'20'}]
-  @State content:sortItemAble[]=[]
+  private content: LeaderboardDataSource = new LeaderboardDataSource([]);
   //个人成绩
   @State selfGrade:sortItemAble | null =null
   //数据持久化,应用ID
@@ -18,7 +38,7 @@ export default struct sortItemBuilder {
 
   aboutToAppear(): void {
     //榜单内容
-    this.content=transformLeaderboard(this.showContent,this.isCount,this.speedMode)
+    this.content = new LeaderboardDataSource(transformLeaderboard(this.showContent,this.isCount,this.speedMode));
     //个人成绩
     this.selfGrade=getPlayerRankInfo(this.showContent,this.isCount,this.speedMode,this.Id)
   }
@@ -71,7 +91,7 @@ export default struct sortItemBuilder {
       this.tit()
       List(){
         //榜单
-        ForEach(this.content,(item:sortItemAble,index:number)=>{
+        LazyForEach(this.content,(item:sortItemAble)=>{
           ListItem(){
             Row(){
               Row(){
@@ -90,7 +110,7 @@ export default struct sortItemBuilder {
               style:{bottom:BorderStyle.Solid}
             })
           }
-        })
+        }, (_item: sortItemAble, index: number): string => index.toString())
       }
       .backgroundColor('#fff')
       .width('100%')
